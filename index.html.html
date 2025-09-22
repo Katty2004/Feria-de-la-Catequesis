@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Calificación Feria de Catequesis</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; background:#f6fbff; color:#1f2937; margin:18px; }
+    .container { max-width:900px; margin:12px auto; }
+    h1 { text-align:center; color:#0b5394; margin-bottom:6px; }
+    .card { background:#fff; padding:14px; border-radius:10px; box-shadow:0 6px 18px rgba(15,23,42,0.06); margin-bottom:14px; }
+    label { font-weight:600; display:block; margin-top:8px; }
+    select, input { width:100%; padding:8px 10px; border-radius:8px; border:1px solid #d1e3f8; margin-top:6px; box-sizing:border-box; }
+    .cols { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    button { background:#0b63d1; color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:700; margin-top:10px; }
+    button.secondary { background:#e2e8f0; color:#1f2937; }
+    #mensaje { margin-top:8px; min-height:22px; }
+    #resultado { margin-top:10px; padding:10px; border-radius:8px; background:#f0f9ff; }
+    small.help { color:#4b5563; }
+    details { margin-top:10px; }
+    @media (max-width:640px){ .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CALIFICACIÓN — FERIA DE CATEQUESIS</h1>
+
+    <div class="card" id="formCard">
+      <label for="nivel">SELECCIONE NIVEL</label>
+      <select id="nivel">
+        <option value="">-- Seleccione --</option>
+        <option value="INICIACIÓN">Iniciación</option>
+        <option value="1ERO DE COMUNIÓN">1ero de Comunión</option>
+        <option value="2DO DE COMUNIÓN">2do de Comunión</option>
+        <option value="COMUNIÓN">Comunión</option>
+        <option value="AÑO BÍBLICO">Año Bíblico</option>
+        <option value="CONFIRMACIÓN">Confirmación</option>
+      </select>
+
+      <label for="grupo">SELECCIONE GRUPO</label>
+      <select id="grupo">
+        <option value="">-- Seleccione --</option>
+        <option value="GRUPO 1">Grupo 1</option>
+        <option value="GRUPO 2">Grupo 2</option>
+        <option value="GRUPO 3">Grupo 3</option>
+        <option value="GRUPO HUANCAVILCA">Grupo Huancavilca</option>
+        <option value="GRUPO CERRO COLORADO">Grupo Cerro Colorado</option>
+        <option value="GRUPO RIVERA DE LOS VERGELES">Grupo Rivera de los Vergeles</option>
+      </select>
+
+      <h3 style="margin-top:12px;">RÚBRICA DE EVALUACIÓN</h3>
+
+      <div class="cols">
+        <div>
+          <label for="c1">1. Contenido del tema (3 pts)</label>
+          <select id="c1">
+            <option value="">Seleccione...</option>
+            <option value="3">3 pts — El tema se desarrolla con fidelidad bíblica y coherencia; se presentan ideas completas, bien organizadas y pertinentes.</option>
+            <option value="2">2 pts — El tema está bien desarrollado, aunque faltan algunos detalles o ejemplos que refuercen la comprensión.</option>
+            <option value="1">1 pt — El contenido es incompleto o superficial; se mencionan ideas generales, pero sin profundidad ni orden claro.</option>
+            <option value="0">0 pts — El contenido no corresponde al tema o presenta errores en lo que explica.</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="c2">2. Dominio del tema (2 pts)</label>
+          <select id="c2">
+            <option value="">Seleccione...</option>
+            <option value="2">2 pts — Muestran seguridad, fluidez y dominio total.</option>
+            <option value="1.5">1.5 pts — Conocimiento general, aunque les falta fluidez.</option>
+            <option value="1">1 pt — Presentan el tema de forma básica, con titubeos y falta de precisión en algunos puntos.</option>
+            <option value="0">0 pts — No muestran dominio del tema, leen sin comprender o improvisan sin claridad.</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="c3">3. Creatividad y decoración (2 pts)</label>
+          <select id="c3">
+            <option value="">Seleccione...</option>
+            <option value="2">2 pts — Muy atractivo y creativo</option>
+            <option value="1.5">1.5 pts — Adecuado pero simple</option>
+            <option value="1">1 pt — Decoración mínima</option>
+            <option value="0">0 pts — Sin decoración</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="c4">4. Trabajo en equipo y participación (2 pts)</label>
+          <select id="c4">
+            <option value="">Seleccione...</option>
+            <option value="2">2 pts — Todos participan</option>
+            <option value="1.5">1.5 pts — La mayoría participa</option>
+            <option value="1">1 pt — Participación desigual</option>
+            <option value="0">0 pts — Solo un integrante participa y los demás no intervienen en absoluto.</option>
+          </select>
+        </div>
+
+        <div style="grid-column:1 / -1">
+          <label for="c5">5. Impacto del mensaje (1 pt)</label>
+          <select id="c5">
+            <option value="">Seleccione...</option>
+            <option value="1">1 pt — El mensaje llega con claridad, motiva, inspira y deja una enseñanza concreta en el público.</option>
+            <option value="0.5">0.5 pts — El mensaje es comprensible y transmite la idea, aunque sin mucha fuerza.</option>
+            <option value="0.25">0.25 pts — El mensaje se entiende de manera limitada, con poca conexión con el público.</option>
+            <option value="0">0 pts — El mensaje no llega ni deja enseñanza alguna.</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button id="guardarBtn">GUARDAR PUNTAJE</button>
+        <button id="resetBtn" class="secondary">REINICIAR TODO</button>
+        <div id="mensaje" aria-live="polite"></div>
+      </div>
+      <small class="help">Los niveles y grupos se almacenan en mayúsculas automáticamente.</small>
+    </div>
+
+    <div class="card">
+      <h3>RANKING</h3>
+      <div id="resultado">No hay puntajes aún.</div>
+    </div>
+
+    <div class="card">
+      <h3>ELIMINAR GRUPO</h3>
+      <label for="deleteSelect">Selecciona grupo a eliminar</label>
+      <select id="deleteSelect">
+        <option value="">-- no hay grupos --</option>
+      </select>
+      <div style="margin-top:8px;">
+        <button id="deleteBtn" class="secondary">ELIMINAR GRUPO SELECCIONADO</button>
+      </div>
+      <small class="help">O usa <strong>REINICIAR TODO</strong> para borrar todos los puntajes.</small>
+    </div>
+  </div>
+
+  <script>
+    // Clave para localStorage
+    const STORAGE_KEY = 'feria_puntajes_v1';
+
+    // Estructura de puntajes en memoria
+    let puntajes = {};
+
+    // Elementos
+    const nivelEl = document.getElementById('nivel');
+    const grupoEl = document.getElementById('grupo');
+    const selects = ['c1','c2','c3','c4','c5'].map(id => document.getElementById(id));
+    const guardarBtn = document.getElementById('guardarBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const mensajeEl = document.getElementById('mensaje');
+    const resultadoEl = document.getElementById('resultado');
+    const deleteSelect = document.getElementById('deleteSelect');
+    const deleteBtn = document.getElementById('deleteBtn');
+
+    // Cargar desde localStorage
+    function cargar() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          puntajes = JSON.parse(raw);
+        } catch (e) {
+          console.error('Error al parsear storage', e);
+          puntajes = {};
+        }
+      } else {
+        puntajes = {};
+      }
+      actualizarUI();
+    }
+
+    // Guardar en localStorage
+    function persistir() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(puntajes));
+    }
+
+    // Actualizar ranking y dropdown de eliminación
+    function actualizarUI() {
+      const entries = Object.entries(puntajes).sort((a,b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        resultadoEl.innerHTML = 'No hay puntajes aún.';
+        deleteSelect.innerHTML = '<option value="">-- no hay grupos --</option>';
+        return;
+      }
+
+      let html = '<h4>🏆 TOP 3</h4><ol>';
+      entries.slice(0,3).forEach(([k,v]) => {
+        html += `<li><strong>${escapeHtml(k)}</strong>: ${v.toFixed(2)} pts</li>`;
+      });
+      html += '</ol>';
+
+      html += '<details><summary>Ver todos los puntajes</summary><ul>';
+      entries.forEach(([k,v]) => {
+        html += `<li>${escapeHtml(k)}: ${v.toFixed(2)} pts</li>`;
+      });
+      html += '</ul></details>';
+
+      resultadoEl.innerHTML = html;
+
+      // llenar select de eliminación
+      let opts = '<option value="">-- seleccionar grupo --</option>';
+      entries.forEach(([k]) => {
+        opts += `<option value="${k}">${k}</option>`;
+      });
+      deleteSelect.innerHTML = opts;
+    }
+
+    // Escape simple para HTML
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]); });
+    }
+
+    // Validar y guardar puntaje
+    function guardarPuntaje() {
+      const nivel = (nivelEl.value || '').trim().toUpperCase();
+      const grupo = (grupoEl.value || '').trim().toUpperCase();
+
+      if (!nivel || !grupo) {
+        mensajeEl.innerHTML = '<span style="color:#b42318;">⚠️ Selecciona NIVEL y GRUPO antes de guardar.</span>';
+        return;
+      }
+
+      // leer y validar rúbrica
+      const valores = [];
+      for (const s of selects) {
+        const v = s.value;
+        if (v === '') {
+          mensajeEl.innerHTML = '<span style="color:#b42318;">⚠️ Selecciona todas las opciones de la rúbrica.</span>';
+          return;
+        }
+        valores.push(parseFloat(v));
+      }
+
+      const total = valores.reduce((a,b)=>a+b,0);
+      const clave = `${nivel} - ${grupo}`;
+
+      puntajes[clave] = (puntajes[clave] || 0) + total;
+      persistir();
+      actualizarUI();
+
+      mensajeEl.innerHTML = `<span style="color:#0b6623;">✅ Puntaje guardado: ${clave} → ${total.toFixed(2)} pts (acumulado: ${puntajes[clave].toFixed(2)} pts)</span>`;
+      // Opcional: limpiar selección de rúbrica para la próxima evaluación
+      selects.forEach(s => s.selectedIndex = 0);
+    }
+
+    // Eliminar grupo seleccionado en dropdown
+    function eliminarGrupo() {
+      const clave = deleteSelect.value;
+      if (!clave) {
+        mensajeEl.innerHTML = '<span style="color:#b42318;">⚠️ Selecciona el grupo que quieres eliminar.</span>';
+        return;
+      }
+      if (puntajes.hasOwnProperty(clave)) {
+        delete puntajes[clave];
+        persistir();
+        actualizarUI();
+        mensajeEl.innerHTML = `<span style="color:#0b6623;">✅ Grupo eliminado: ${clave}</span>`;
+      } else {
+        mensajeEl.innerHTML = `<span style="color:#b42318;">⚠️ Grupo no encontrado: ${clave}</span>`;
+      }
+    }
+
+    // Reset total
+    function resetAll() {
+      if (!confirm('¿Deseas borrar TODOS los puntajes? Esta acción no se puede deshacer.')) return;
+      puntajes = {};
+      persistir();
+      actualizarUI();
+      mensajeEl.innerHTML = '<span style="color:#0b6623;">✅ Todos los puntajes han sido reiniciados.</span>';
+    }
+
+    // Event listeners
+    guardarBtn.addEventListener('click', guardarPuntaje);
+    deleteBtn.addEventListener('click', eliminarGrupo);
+    resetBtn.addEventListener('click', resetAll);
+
+    // iniciar
+    cargar();
+  </script>
+</body>
+</html>
